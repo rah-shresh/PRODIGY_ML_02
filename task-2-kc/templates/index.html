@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Segmentation</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Segmentation</h1>
+
+    <form action="/predict" method="POST">
+
+        <input
+            type="number"
+            name="income"
+            placeholder="Annual Income"
+            value="{{ income if income else '' }}"
+            required>
+
+        <input
+            type="number"
+            name="spending"
+            placeholder="Spending Score"
+            value="{{ spending if spending else '' }}"
+            required>
+
+        <button type="submit">
+            Predict Cluster
+        </button>
+
+    </form>
+
+    {% if prediction %}
+        <h2>{{ prediction }}</h2>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
